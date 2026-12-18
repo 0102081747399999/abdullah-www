@@ -1,8 +1,1 @@
-﻿{
-  "firestore": { "rules": "firestore.rules" },
-  "storage": { "rules": "storage.rules" },
-  "hosting": {
-    "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "*.rules", "firebase-rules.txt", "*.zip"]
-  }
-}
+﻿{ "hosting": { "public": ".", "ignore": ["firebase.json","**/.*","**/node_modules/**","*.zip"] } }
