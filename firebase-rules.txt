@@ -1,24 +1,34 @@
 // ===== Firestore Rules (Firebase Console > Firestore > Rules) =====
+// غيّر الإيميل في المكانين (isOwner) بإيميلك
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read: if true;
-      allow write: if request.auth != null
-                   && request.auth.token.email == "PUT_YOUR_GMAIL_HERE@gmail.com"
-                   && request.auth.token.email_verified == true;
+    function isOwner() {
+      return request.auth != null
+          && request.auth.token.email == "PUT_YOUR_GMAIL_HERE@gmail.com"
+          && request.auth.token.email_verified == true;
+    }
+    // كل المجموعات عامة للقراءة ما عدا private_photos (للمالك فقط)
+    match /{col}/{id} {
+      allow read: if col != 'private_photos' || isOwner();
+      allow write: if isOwner();
     }
   }
 }
+
 
 // ===== Storage Rules (Firebase Console > Storage > Rules) =====
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
-    match /{allPaths=**} {
-      allow read: if true;
-      allow write: if request.auth != null
-                   && request.auth.token.email == "PUT_YOUR_GMAIL_HERE@gmail.com";
+    function isOwner() {
+      return request.auth != null
+          && request.auth.token.email == "PUT_YOUR_GMAIL_HERE@gmail.com";
+    }
+    // مجلد private للمالك فقط، الباقي قراءة عامة
+    match /{folder}/{file=**} {
+      allow read: if folder != 'private' || isOwner();
+      allow write: if isOwner();
     }
   }
 }

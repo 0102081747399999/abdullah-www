@@ -8,24 +8,41 @@ import { ref, uploadBytesResumable, getDownloadURL, deleteObject }
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const profileRef = doc(db, "site", "profile");
-const photosCol = collection(db, "photos");
 
 /* ---------- i18n ---------- */
 const T = {
   ar: { navVideo:"الفيديو", navAbout:"نبذة عني", navGallery:"المعرض", adminActive:"وضع الأدمن", logout:"خروج",
-    editVideo:"تغيير الفيديو", age:"العمر", location:"العنوان", role:"الوظيفة", bio:"نبذة تفصيلية", addPhoto:"إضافة صورة جديدة",
-    emptyGallery:"لا توجد صور بعد.", ownerLogin:"دخول المالك", authOnly:"للمالك المصرّح له فقط", cancel:"إلغاء", save:"حفظ",
-    name:"الاسم الكامل", summary:"ملخص قصير", contact:"رابط/بيانات التواصل", videoUrl:"رابط الفيديو (YouTube أو mp4)", videoFile:"أو ارفع ملف فيديو",
-    title:"العنوان", date:"التاريخ / وسم", desc:"الوصف / القصة", photo:"الصورة", editHero:"تعديل البيانات الأساسية", editField:"تعديل",
-    addPhotoT:"إضافة صورة", editPhotoT:"تعديل الصورة", noVideo:"لم يتم إضافة فيديو بعد", confirmDel:"حذف هذه الصورة؟",
-    saved:"تم الحفظ ✓", notOwner:"هذا الحساب غير مصرّح له", needPhoto:"اختر صورة" },
+    secSkills:"المهارات", secExperience:"الخبرات العملية", secEducation:"التعليم والكورسات", secProjects:"أعمالي ومشاريعي",
+    secWorkLinks:"روابط شغلي", secContact:"تواصل معي", secPrivate:"صور خاصة", onlyYou:"(تظهر لك أنت فقط)",
+    editVideo:"تغيير الفيديو", age:"العمر", location:"العنوان", role:"الوظيفة", bio:"نبذة تفصيلية",
+    addPhoto:"إضافة صورة جديدة", addStat:"إضافة رقم/إنجاز", addAbout:"إضافة نبذة جديدة عني", addSkill:"إضافة مهارة",
+    addExp:"إضافة خبرة", addEdu:"إضافة تعليم / كورس", addProject:"إضافة عمل / مشروع", addLink:"إضافة رابط",
+    addContact:"إضافة وسيلة تواصل", addPrivate:"إضافة صورة خاصة", downloadCv:"تحميل السيرة الذاتية",
+    ownerLogin:"دخول المالك", authOnly:"للمالك المصرّح له فقط", cancel:"إلغاء", save:"حفظ",
+    name:"الاسم الكامل", summary:"ملخص قصير", contact:"بيانات في الفوتر", cvUrl:"رابط ملف CV (PDF)", avatar:"صورتك الشخصية",
+    videoUrl:"رابط الفيديو (YouTube أو mp4)", videoFile:"أو ارفع ملف فيديو",
+    title:"العنوان", date:"التاريخ / وسم", desc:"الوصف / القصة", photo:"الصورة", text:"النص",
+    value:"الرقم (مثال: +5)", label:"الوصف (مثال: سنوات خبرة)", skillName:"اسم المهارة", level:"المستوى (0-100)",
+    company:"الشركة / الجهة", period:"الفترة (مثال: 2020 - 2023)", link:"الرابط (https://...)", linkLabel:"اسم الرابط", image:"صورة (اختياري)",
+    editHero:"تعديل البيانات الأساسية", editField:"تعديل", add:"إضافة", edit:"تعديل", noVideo:"لم يتم إضافة فيديو بعد",
+    confirmDel:"متأكد من الحذف؟", saved:"تم الحفظ ✓", notOwner:"هذا الحساب غير مصرّح له", needPhoto:"اختر صورة",
+    open:"فتح الرابط ↗" },
   en: { navVideo:"Intro", navAbout:"About", navGallery:"Gallery", adminActive:"Admin Mode", logout:"Logout",
-    editVideo:"Change video", age:"Age", location:"Location", role:"Role", bio:"Extended bio", addPhoto:"Add new photo",
-    emptyGallery:"No photos yet.", ownerLogin:"Owner Login", authOnly:"Authorized owner only", cancel:"Cancel", save:"Save",
-    name:"Full name", summary:"Short summary", contact:"Contact link/info", videoUrl:"Video URL (YouTube or mp4)", videoFile:"Or upload a video file",
-    title:"Title", date:"Date / Tag", desc:"Description / Story", photo:"Photo", editHero:"Edit main info", editField:"Edit",
-    addPhotoT:"Add photo", editPhotoT:"Edit photo", noVideo:"No video added yet", confirmDel:"Delete this photo?",
-    saved:"Saved ✓", notOwner:"This account is not authorized", needPhoto:"Choose a photo" }
+    secSkills:"Skills", secExperience:"Experience", secEducation:"Education & Courses", secProjects:"Projects & Work",
+    secWorkLinks:"Work Links", secContact:"Contact", secPrivate:"Private photos", onlyYou:"(visible only to you)",
+    editVideo:"Change video", age:"Age", location:"Location", role:"Role", bio:"Extended bio",
+    addPhoto:"Add new photo", addStat:"Add stat", addAbout:"Add about card", addSkill:"Add skill",
+    addExp:"Add experience", addEdu:"Add education / course", addProject:"Add project", addLink:"Add link",
+    addContact:"Add contact", addPrivate:"Add private photo", downloadCv:"Download CV",
+    ownerLogin:"Owner Login", authOnly:"Authorized owner only", cancel:"Cancel", save:"Save",
+    name:"Full name", summary:"Short summary", contact:"Footer info", cvUrl:"CV file link (PDF)", avatar:"Profile photo",
+    videoUrl:"Video URL (YouTube or mp4)", videoFile:"Or upload a video file",
+    title:"Title", date:"Date / Tag", desc:"Description / Story", photo:"Photo", text:"Text",
+    value:"Number (e.g. +5)", label:"Label (e.g. years of experience)", skillName:"Skill name", level:"Level (0-100)",
+    company:"Company / Organization", period:"Period (e.g. 2020 - 2023)", link:"Link (https://...)", linkLabel:"Link name", image:"Image (optional)",
+    editHero:"Edit main info", editField:"Edit", add:"Add", edit:"Edit", noVideo:"No video added yet",
+    confirmDel:"Delete this item?", saved:"Saved ✓", notOwner:"This account is not authorized", needPhoto:"Choose a photo",
+    open:"Open link ↗" }
 };
 let lang = localStorage.getItem("lang") || "ar";
 const t = k => T[lang][k] || k;
@@ -34,24 +51,61 @@ function applyLang() {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   $("#langBtn").textContent = lang === "ar" ? "EN" : "عربي";
   $$("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
+  render();
 }
 $("#langBtn").onclick = () => { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem("lang", lang); applyLang(); };
 
-/* ---------- state ---------- */
-let profile = {};
-let photos = [];
-let isAdmin = false;
-
+/* ---------- helpers ---------- */
+let profile = {}, isAdmin = false;
+const data = {};
 const toast = m => { const e = $("#toast"); e.textContent = m; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 2200); };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : (u ? "https://" + u : "#");
+
+/* ---------- collections config ---------- */
+const FILE = (req, l = "photo") => ({ n: "file", l, type: "file", accept: "image/*", req });
+const COLS = {
+  stats:   { f: [{ n:"value", l:"value" }, { n:"label", l:"label" }], cls:"stat",
+    card: d => `<strong>${esc(d.value)}</strong><small>${esc(d.label)}</small>` },
+  about:   { f: [{ n:"title", l:"title" }, { n:"text", l:"text", type:"textarea" }], cls:"abt",
+    card: d => `<h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>` },
+  skills:  { f: [{ n:"name", l:"skillName" }, { n:"level", l:"level", type:"number" }], cls:"skill",
+    card: d => { const v = Math.min(100, Math.max(0, +d.level || 0));
+      return `<div class="srow"><span>${esc(d.name)}</span><span class="muted">${v}%</span></div><div class="bar"><i style="width:${v}%"></i></div>`; } },
+  experience: { f: [{ n:"title", l:"title" }, { n:"company", l:"company" }, { n:"period", l:"period" }, { n:"text", l:"desc", type:"textarea" }], cls:"tl",
+    card: d => `<span class="tag">${esc(d.period)}</span><h4>${esc(d.title)}</h4><div class="muted">${esc(d.company)}</div><p>${esc(d.text)}</p>` },
+  education:  { f: [{ n:"title", l:"title" }, { n:"company", l:"company" }, { n:"period", l:"period" }, { n:"text", l:"desc", type:"textarea" }], cls:"tl",
+    card: d => `<span class="tag">${esc(d.period)}</span><h4>${esc(d.title)}</h4><div class="muted">${esc(d.company)}</div><p>${esc(d.text)}</p>` },
+  projects: { f: [{ n:"title", l:"title" }, { n:"text", l:"desc", type:"textarea" }, { n:"link", l:"link" }, FILE(false, "image")], cls:"proj",
+    card: d => `${d.url ? `<div class="pthumb" data-zoom="${esc(d.url)}"><img loading="lazy" src="${esc(d.url)}" alt=""></div>` : ""}
+      <div class="pbody"><h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>
+      ${d.link ? `<a class="btn sm" href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener">${t("open")}</a>` : ""}</div>` },
+  worklinks: { f: [{ n:"label", l:"linkLabel" }, { n:"link", l:"link" }, { n:"text", l:"desc", type:"textarea" }], cls:"lnk",
+    card: d => `<a href="${esc(safeUrl(d.link))}" target="_blank" rel="noopener"><span class="ico">🔗</span><span><strong>${esc(d.label)}</strong><small class="muted">${esc(d.text)}</small></span></a>` },
+  contacts: { f: [{ n:"label", l:"linkLabel" }, { n:"link", l:"link" }], cls:"lnk",
+    card: d => `<a href="${esc(/^(mailto:|tel:)/i.test(d.link) ? d.link : safeUrl(d.link))}" target="_blank" rel="noopener"><span class="ico">✉️</span><span><strong>${esc(d.label)}</strong><small class="muted">${esc(d.link)}</small></span></a>` },
+  photos: { f: [{ n:"title", l:"title" }, { n:"date", l:"date" }, { n:"text", l:"desc", type:"textarea" }, FILE(true)], cls:"photo",
+    card: d => photoCard(d) },
+  private: { coll:"private_photos", folder:"private", f: [{ n:"title", l:"title" }, { n:"date", l:"date" }, { n:"text", l:"desc", type:"textarea" }, FILE(true)], cls:"photo",
+    card: d => photoCard(d) }
+};
+function photoCard(d) {
+  return `<div class="pimg" data-zoom="${esc(d.url)}"><img loading="lazy" src="${esc(d.url)}" alt="${esc(d.title)}"></div>
+    <div class="pinfo">${d.date ? `<span class="tag">${esc(d.date)}</span>` : ""}<h4>${esc(d.title)}</h4><p>${esc(d.text)}</p></div>`;
+}
+const collName = c => COLS[c].coll || c;
+Object.keys(COLS).forEach(c => data[c] = []);
 
 /* ---------- load & render ---------- */
+async function loadCol(c) {
+  const snap = await getDocs(query(collection(db, collName(c)), orderBy("order")));
+  data[c] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+}
 async function loadAll() {
   try {
     const p = await getDoc(profileRef);
     profile = p.exists() ? p.data() : {};
-    const snap = await getDocs(query(photosCol, orderBy("order")));
-    photos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    await Promise.all(Object.keys(COLS).filter(c => c !== "private").map(c => loadCol(c).catch(e => console.error(c, e))));
   } catch (e) { console.error(e); toast("Firestore: " + e.code); }
   render();
 }
@@ -61,6 +115,23 @@ function videoEmbed(url) {
   const yt = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
   if (yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`;
   return `<video src="${esc(url)}" controls preload="metadata"></video>`;
+}
+
+function renderCol(c) {
+  const list = data[c], box = $("#list-" + c);
+  if (!box) return;
+  box.innerHTML = list.map((d, i) => `
+    <div class="card item ${COLS[c].cls}" data-col="${c}" data-id="${d.id}">
+      ${COLS[c].card(d)}
+      <div class="ctrls">
+        <button class="icon-btn" data-act="up" ${i === 0 ? "disabled" : ""}>↑</button>
+        <button class="icon-btn" data-act="down" ${i === list.length - 1 ? "disabled" : ""}>↓</button>
+        <button class="icon-btn" data-act="edit">✎</button>
+        <button class="icon-btn danger" data-act="del">🗑</button>
+      </div>
+    </div>`).join("");
+  const sec = box.closest("section");
+  if (sec && sec.dataset.sec) sec.hidden = !list.length && !isAdmin && c !== "about";
 }
 
 function render() {
@@ -76,23 +147,10 @@ function render() {
   $("#footContact").textContent = p.contact || "";
   $("#year").textContent = new Date().getFullYear();
   $("#videoBox").innerHTML = videoEmbed(p.videoUrl);
+  const av = $("#heroAvatar"); av.hidden = !p.avatar; if (p.avatar) av.src = p.avatar;
+  const cv = $("#cvBtn"); cv.hidden = !p.cvUrl; if (p.cvUrl) cv.href = safeUrl(p.cvUrl);
   document.title = p.name ? `${p.name} | CV` : "CV & Portfolio";
-
-  $("#emptyGallery").hidden = photos.length > 0;
-  $("#photos").innerHTML = photos.map((ph, i) => `
-    <article class="card photo" data-id="${ph.id}">
-      <div class="pimg" data-zoom="${esc(ph.url)}"><img loading="lazy" src="${esc(ph.url)}" alt="${esc(ph.title)}"></div>
-      <div class="pinfo">
-        ${ph.date ? `<span class="tag">${esc(ph.date)}</span>` : ""}
-        <h4>${esc(ph.title)}</h4><p>${esc(ph.description)}</p>
-      </div>
-      <div class="ctrls">
-        <button class="icon-btn" data-act="up" ${i === 0 ? "disabled" : ""}>↑</button>
-        <button class="icon-btn" data-act="down" ${i === photos.length - 1 ? "disabled" : ""}>↓</button>
-        <button class="icon-btn" data-act="edit">✎</button>
-        <button class="icon-btn danger" data-act="del">🗑</button>
-      </div>
-    </article>`).join("");
+  Object.keys(COLS).forEach(renderCol);
 }
 
 /* ---------- auth ---------- */
@@ -101,6 +159,9 @@ onAuthStateChanged(auth, async u => {
   if (u && !isOwner(u)) { await signOut(auth); $("#loginErr").textContent = t("notOwner"); return; }
   isAdmin = !!u;
   document.body.classList.toggle("is-admin", isAdmin);
+  if (isAdmin) { try { await loadCol("private"); } catch (e) { console.error(e); toast("Private: " + e.code); } }
+  else data.private = [];
+  render();
 });
 $("#loginBtn").onclick = () => { $("#loginErr").textContent = ""; $("#loginModal").hidden = false; };
 $("#googleBtn").onclick = async () => {
@@ -113,16 +174,14 @@ $("#googleBtn").onclick = async () => {
 $("#logoutBtn").onclick = () => signOut(auth);
 
 /* ---------- modals ---------- */
-$$("[data-close]").forEach(b => b.addEventListener("click", e => {
-  if (e.target === b) b.closest(".modal").hidden = true;
-}));
+$$("[data-close]").forEach(b => b.addEventListener("click", e => { if (e.target === b) b.closest(".modal").hidden = true; }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".modal").forEach(m => m.hidden = true); });
 document.addEventListener("click", e => {
   const z = e.target.closest("[data-zoom]");
   if (z) { $("#lightbox img").src = z.dataset.zoom; $("#lightbox").hidden = false; }
 });
 
-/* ---------- edit form engine ---------- */
+/* ---------- form engine ---------- */
 let submitHandler = null;
 const fieldHTML = f => `<div class="field"><label>${t(f.l)}</label>${
   f.type === "textarea" ? `<textarea name="${f.n}">${esc(f.v)}</textarea>`
@@ -132,7 +191,7 @@ const fieldHTML = f => `<div class="field"><label>${t(f.l)}</label>${
 function openForm(title, fields, onSubmit) {
   $("#editTitle").textContent = title;
   $("#editFields").innerHTML = fields.map(fieldHTML).join("");
-  $("#editErr").textContent = ""; $("#progress").hidden = true;
+  $("#editErr").textContent = ""; $("#progress").hidden = true; $("#progress i").style.width = "0";
   submitHandler = onSubmit;
   $("#editModal").hidden = false;
 }
@@ -156,25 +215,30 @@ function upload(file, folder) {
   });
 }
 const delFile = path => path ? deleteObject(ref(storage, path)).catch(() => {}) : null;
-const saveProfile = async data => { Object.assign(profile, data); await setDoc(profileRef, profile, { merge: true }); render(); };
+const saveProfile = async d => { Object.assign(profile, d); await setDoc(profileRef, profile, { merge: true }); render(); };
 
-/* profile edits */
+/* ---------- profile edits ---------- */
 const SINGLE = {
-  age: [{ n: "age", l: "age" }],
-  location: [{ n: "location", l: "location" }],
-  role: [{ n: "role", l: "role" }],
-  bio: [{ n: "bio", l: "bio", type: "textarea" }],
-  hero: [{ n: "name", l: "name" }, { n: "role", l: "role" }, { n: "summary", l: "summary", type: "textarea" }, { n: "contact", l: "contact" }]
+  age: [{ n:"age", l:"age" }], location: [{ n:"location", l:"location" }], role: [{ n:"role", l:"role" }],
+  bio: [{ n:"bio", l:"bio", type:"textarea" }],
+  hero: [{ n:"name", l:"name" }, { n:"role", l:"role" }, { n:"summary", l:"summary", type:"textarea" },
+         { n:"cvUrl", l:"cvUrl" }, { n:"contact", l:"contact" }, { n:"avatarFile", l:"avatar", type:"file", accept:"image/*" }]
 };
 $$("[data-edit]").forEach(b => b.onclick = () => {
-  const k = b.dataset.edit;
-  openForm(k === "hero" ? t("editHero") : t("editField"), SINGLE[k].map(f => ({ ...f, v: profile[f.n] || "" })),
-    fd => saveProfile(Object.fromEntries(SINGLE[k].map(f => [f.n, fd.get(f.n).trim()]))));
+  const k = b.dataset.edit, fields = SINGLE[k];
+  openForm(k === "hero" ? t("editHero") : t("editField"),
+    fields.map(f => ({ ...f, v: profile[f.n] || "" })),
+    async fd => {
+      const d = {};
+      for (const f of fields) if (f.type !== "file") d[f.n] = fd.get(f.n).trim();
+      const file = fd.get("avatarFile");
+      if (file && file.size) { const up = await upload(file, "profile"); await delFile(profile.avatarPath); d.avatar = up.url; d.avatarPath = up.path; }
+      await saveProfile(d);
+    });
 });
 
-/* video */
 $("#editVideoBtn").onclick = () => openForm(t("editVideo"),
-  [{ n: "videoUrl", l: "videoUrl", v: profile.videoUrl || "" }, { n: "videoFile", l: "videoFile", type: "file", accept: "video/*" }],
+  [{ n:"videoUrl", l:"videoUrl", v: profile.videoUrl || "" }, { n:"videoFile", l:"videoFile", type:"file", accept:"video/*" }],
   async fd => {
     const file = fd.get("videoFile");
     if (file && file.size) {
@@ -184,46 +248,50 @@ $("#editVideoBtn").onclick = () => openForm(t("editVideo"),
     } else await saveProfile({ videoUrl: fd.get("videoUrl").trim(), videoPath: "" });
   });
 
-/* photos */
-const photoFields = ph => [
-  { n: "title", l: "title", v: ph?.title || "" },
-  { n: "date", l: "date", v: ph?.date || "" },
-  { n: "description", l: "desc", type: "textarea", v: ph?.description || "" },
-  { n: "file", l: "photo", type: "file", accept: "image/*" }
-];
-$("#addPhotoBtn").onclick = () => openForm(t("addPhotoT"), photoFields(), async fd => {
-  const file = fd.get("file");
-  if (!file || !file.size) throw new Error(t("needPhoto"));
-  const up = await upload(file, "photos");
-  const order = photos.length ? Math.max(...photos.map(p => p.order)) + 1 : 0;
-  const data = { title: fd.get("title").trim(), date: fd.get("date").trim(), description: fd.get("description").trim(), url: up.url, path: up.path, order };
-  const d = await addDoc(photosCol, data);
-  photos.push({ id: d.id, ...data }); render();
-});
-
-$("#photos").addEventListener("click", async e => {
-  const btn = e.target.closest("[data-act]"); if (!btn || !isAdmin) return;
-  const id = btn.closest(".photo").dataset.id;
-  const i = photos.findIndex(p => p.id === id), ph = photos[i];
-  const act = btn.dataset.act;
-  if (act === "edit") openForm(t("editPhotoT"), photoFields(ph), async fd => {
-    const data = { title: fd.get("title").trim(), date: fd.get("date").trim(), description: fd.get("description").trim() };
+/* ---------- generic collection CRUD ---------- */
+function openItem(c, item) {
+  const spec = COLS[c];
+  const fields = spec.f.map(f => ({ ...f, v: item ? (item[f.n] ?? "") : "" }));
+  openForm(item ? t("edit") : t("add"), fields, async fd => {
+    const d = {};
+    for (const f of spec.f) if (f.type !== "file") d[f.n] = String(fd.get(f.n) ?? "").trim();
     const file = fd.get("file");
-    if (file && file.size) { const up = await upload(file, "photos"); await delFile(ph.path); data.url = up.url; data.path = up.path; }
-    await updateDoc(doc(db, "photos", id), data); Object.assign(ph, data); render();
+    const hasFile = file && file.size;
+    if (hasFile) {
+      const up = await upload(file, spec.folder || c);
+      if (item) await delFile(item.path);
+      d.url = up.url; d.path = up.path;
+    } else if (spec.f.some(f => f.req) && !item) throw new Error(t("needPhoto"));
+    const col = collection(db, collName(c));
+    if (item) { await updateDoc(doc(col, item.id), d); Object.assign(item, d); }
+    else {
+      d.order = data[c].length ? Math.max(...data[c].map(x => x.order || 0)) + 1 : 0;
+      const r = await addDoc(col, d); data[c].push({ id: r.id, ...d });
+    }
+    renderCol(c);
   });
+}
+
+$("#app").addEventListener("click", async e => {
+  if (!isAdmin) return;
+  const add = e.target.closest("[data-add]");
+  if (add) return openItem(add.dataset.add, null);
+  const btn = e.target.closest("[data-act]"); if (!btn) return;
+  const el = btn.closest(".item"), c = el.dataset.col, id = el.dataset.id;
+  const list = data[c], i = list.findIndex(x => x.id === id), item = list[i], act = btn.dataset.act;
+  if (act === "edit") return openItem(c, item);
   if (act === "del" && confirm(t("confirmDel"))) {
-    await deleteDoc(doc(db, "photos", id)); await delFile(ph.path);
-    photos.splice(i, 1); render();
+    await deleteDoc(doc(db, collName(c), id)); await delFile(item.path);
+    list.splice(i, 1); renderCol(c);
   }
   if (act === "up" || act === "down") {
-    const j = act === "up" ? i - 1 : i + 1; if (j < 0 || j >= photos.length) return;
-    const o = photos[i].order; photos[i].order = photos[j].order; photos[j].order = o;
-    [photos[i], photos[j]] = [photos[j], photos[i]];
-    const b = writeBatch(db);
-    b.update(doc(db, "photos", photos[i].id), { order: photos[i].order });
-    b.update(doc(db, "photos", photos[j].id), { order: photos[j].order });
-    await b.commit(); render();
+    const j = act === "up" ? i - 1 : i + 1; if (j < 0 || j >= list.length) return;
+    const a = list[i], b = list[j], o = a.order; a.order = b.order; b.order = o;
+    [list[i], list[j]] = [b, a];
+    const batch = writeBatch(db), col = collName(c);
+    batch.update(doc(db, col, a.id), { order: a.order });
+    batch.update(doc(db, col, b.id), { order: b.order });
+    await batch.commit(); renderCol(c);
   }
 });
 

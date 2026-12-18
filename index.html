@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV & Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,7 +16,12 @@
     <nav class="links">
       <a href="#hero" data-i18n="navVideo">الفيديو</a>
       <a href="#about" data-i18n="navAbout">نبذة عني</a>
+      <a href="#skills" data-i18n="secSkills">المهارات</a>
+      <a href="#experience" data-i18n="secExperience">الخبرات</a>
+      <a href="#projects" data-i18n="secProjects">أعمالي</a>
       <a href="#gallery" data-i18n="navGallery">المعرض</a>
+      <a href="#contact" data-i18n="secContact">تواصل</a>
+      <a href="#private" class="admin-only" data-i18n="secPrivate">🔒 خاص</a>
     </nav>
     <div class="nav-actions">
       <span class="badge admin-only" data-i18n="adminActive">وضع الأدمن</span>
@@ -26,23 +31,34 @@
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="app">
   <!-- HERO -->
   <section id="hero" class="hero">
     <div class="video-card card">
       <div class="video-box" id="videoBox"></div>
-      <button class="btn edit-fab admin-only" id="editVideoBtn">✎ <span data-i18n="editVideo">تغيير الفيديو</span></button>
+      <button class="edit-fab admin-only" id="editVideoBtn">✎ <span data-i18n="editVideo">تغيير الفيديو</span></button>
     </div>
     <div class="hero-info card">
+      <img id="heroAvatar" class="avatar" alt="" hidden>
       <h1 id="heroName">—</h1>
       <h2 id="heroRole">—</h2>
       <p id="heroSummary" class="muted"></p>
-      <button class="icon-btn admin-only" data-edit="hero" title="Edit">✎</button>
+      <div class="hero-btns">
+        <a class="btn primary" id="cvBtn" target="_blank" rel="noopener" hidden data-i18n="downloadCv">تحميل السيرة الذاتية</a>
+        <a class="btn" href="#contact" data-i18n="secContact">تواصل</a>
+      </div>
+      <button class="icon-btn admin-only" data-edit="hero">✎</button>
     </div>
   </section>
 
+  <!-- STATS -->
+  <section data-sec="stats">
+    <div class="grid stats" id="list-stats"></div>
+    <button class="card add-card admin-only" data-add="stats">＋ <span data-i18n="addStat">إضافة رقم/إنجاز</span></button>
+  </section>
+
   <!-- ABOUT -->
-  <section id="about">
+  <section id="about" data-sec="about">
     <h3 class="sec-title" data-i18n="navAbout">نبذة عني</h3>
     <div class="bento">
       <div class="card info"><span class="ico">🎂</span><small data-i18n="age">العمر</small><strong id="vAge">—</strong><button class="icon-btn admin-only" data-edit="age">✎</button></div>
@@ -50,14 +66,64 @@
       <div class="card info"><span class="ico">💼</span><small data-i18n="role">الوظيفة</small><strong id="vRole">—</strong><button class="icon-btn admin-only" data-edit="role">✎</button></div>
       <div class="card bio"><small data-i18n="bio">نبذة تفصيلية</small><p id="vBio">—</p><button class="icon-btn admin-only" data-edit="bio">✎</button></div>
     </div>
+    <div class="grid cols2 mt" id="list-about"></div>
+    <button class="card add-card admin-only" data-add="about">＋ <span data-i18n="addAbout">إضافة نبذة جديدة عني</span></button>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" data-sec="skills">
+    <h3 class="sec-title" data-i18n="secSkills">المهارات</h3>
+    <div class="grid cols2" id="list-skills"></div>
+    <button class="card add-card admin-only" data-add="skills">＋ <span data-i18n="addSkill">إضافة مهارة</span></button>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" data-sec="experience">
+    <h3 class="sec-title" data-i18n="secExperience">الخبرات العملية</h3>
+    <div class="timeline" id="list-experience"></div>
+    <button class="card add-card admin-only" data-add="experience">＋ <span data-i18n="addExp">إضافة خبرة</span></button>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" data-sec="education">
+    <h3 class="sec-title" data-i18n="secEducation">التعليم والكورسات</h3>
+    <div class="timeline" id="list-education"></div>
+    <button class="card add-card admin-only" data-add="education">＋ <span data-i18n="addEdu">إضافة تعليم / كورس</span></button>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" data-sec="projects">
+    <h3 class="sec-title" data-i18n="secProjects">أعمالي ومشاريعي</h3>
+    <div class="grid cols3" id="list-projects"></div>
+    <button class="card add-card admin-only" data-add="projects">＋ <span data-i18n="addProject">إضافة عمل / مشروع</span></button>
+  </section>
+
+  <!-- WORK LINKS -->
+  <section id="worklinks" data-sec="worklinks">
+    <h3 class="sec-title" data-i18n="secWorkLinks">روابط شغلي</h3>
+    <div class="grid cols2" id="list-worklinks"></div>
+    <button class="card add-card admin-only" data-add="worklinks">＋ <span data-i18n="addLink">إضافة رابط</span></button>
   </section>
 
   <!-- GALLERY -->
-  <section id="gallery">
+  <section id="gallery" data-sec="photos">
     <h3 class="sec-title" data-i18n="navGallery">المعرض</h3>
-    <div id="photos" class="photos"></div>
-    <button class="card add-card admin-only" id="addPhotoBtn">＋ <span data-i18n="addPhoto">إضافة صورة جديدة</span></button>
-    <p id="emptyGallery" class="muted center" hidden data-i18n="emptyGallery">لا توجد صور بعد.</p>
+    <div id="list-photos" class="photos"></div>
+    <button class="card add-card admin-only" data-add="photos">＋ <span data-i18n="addPhoto">إضافة صورة جديدة</span></button>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-sec="contacts">
+    <h3 class="sec-title" data-i18n="secContact">تواصل معي</h3>
+    <div class="grid cols3" id="list-contacts"></div>
+    <button class="card add-card admin-only" data-add="contacts">＋ <span data-i18n="addContact">إضافة وسيلة تواصل</span></button>
+  </section>
+
+  <!-- PRIVATE (owner only) -->
+  <section id="private" class="admin-only private-sec">
+    <h3 class="sec-title">🔒 <span data-i18n="secPrivate">صور خاصة</span> <small class="muted" data-i18n="onlyYou">(تظهر لك أنت فقط)</small></h3>
+    <div id="list-private" class="photos"></div>
+    <button class="card add-card admin-only" data-add="private">＋ <span data-i18n="addPrivate">إضافة صورة خاصة</span></button>
   </section>
 </main>
 
@@ -69,7 +135,6 @@
   </div>
 </footer>
 
-<!-- Login modal -->
 <div class="modal" id="loginModal" hidden>
   <div class="modal-box small center">
     <h3 data-i18n="ownerLogin">دخول المالك</h3>
@@ -80,7 +145,6 @@
   </div>
 </div>
 
-<!-- Edit modal (dynamic fields) -->
 <div class="modal" id="editModal" hidden>
   <form class="modal-box" id="editForm">
     <h3 id="editTitle"></h3>
@@ -94,9 +158,7 @@
   </form>
 </div>
 
-<!-- Lightbox -->
 <div class="modal lightbox" id="lightbox" hidden data-close><img alt=""></div>
-
 <div class="toast" id="toast"></div>
 
 <script type="module" src="app.js"></script>
