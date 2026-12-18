@@ -1,0 +1,12 @@
+﻿rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner() {
+      return request.auth != null && request.auth.token.email == "PUT_YOUR_GMAIL_HERE@gmail.com";
+    }
+    match /{folder}/{file=**} {
+      allow read: if folder != 'private' || isOwner();
+      allow write: if isOwner();
+    }
+  }
+}
