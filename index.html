@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV & Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,173 +13,78 @@
 <header class="nav">
   <div class="container nav-in">
     <a href="#hero" class="logo" id="navName">...</a>
-    <nav class="links" aria-label="التنقل الرئيسي">
-      <a href="#about">عني</a>
+    <nav class="links">
+      <a href="#hero">الرئيسية</a>
+      <a href="#about">نبذة عني</a>
       <a href="#skills">المهارات</a>
-      <a href="#resume">السيرة</a>
+      <a href="#experience">الخبرات</a>
       <a href="#certificates">الشهادات</a>
-      <a href="#projects">المشاريع</a>
-      <a href="#gallery">الأكواد</a>
-      <a href="#contact" class="nav-cta">تواصل معي</a>
+      <a href="#projects">أعمالي</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#contact">تواصل</a>
     </nav>
-    <button type="button" class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
   </div>
-  <nav class="mobile-nav" id="mobileNav" hidden>
-    <a href="#about">عني</a>
-    <a href="#skills">المهارات</a>
-    <a href="#resume">السيرة</a>
-    <a href="#certificates">الشهادات</a>
-    <a href="#projects">المشاريع</a>
-    <a href="#gallery">الأكواد</a>
-    <a href="#contact">تواصل معي</a>
-  </nav>
 </header>
 
-<main>
-  <!-- HERO: Asymmetric editorial split -->
-  <section id="hero" class="hero-band">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <img id="heroAvatar" class="avatar" alt="" hidden>
-        <h1 id="heroNameEn" class="name-en" dir="ltr" lang="en">—</h1>
-        <p id="heroName" class="name-ar">—</p>
-        <h2 id="heroRole" class="hero-role">—</h2>
-        <p id="heroSummary" class="hero-summary"></p>
-        <div class="hero-actions">
-          <a class="btn primary" id="heroWaBtn" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-          <a class="btn" id="cvBtn" target="_blank" rel="noopener" hidden>تحميل السيرة الذاتية</a>
-          <a class="btn quiet" href="#projects">مشاهدة المشاريع</a>
-        </div>
-        <dl class="hero-facts">
-          <div><dt>العمر</dt><dd id="vAge">—</dd></div>
-          <div><dt>الموقع</dt><dd id="vLocation">—</dd></div>
-          <div><dt>التخصص</dt><dd id="vRole">—</dd></div>
-        </dl>
+<section id="hero" class="hero-full">
+  <div class="hero-banner" id="videoBox"></div>
+  <div class="container hero-info-wrap">
+    <div class="hero-info card">
+      <img id="heroAvatar" class="avatar" alt="" hidden>
+      <div class="hero-field-tag">💻 البرمجة وتطوير الويب والذكاء الاصطناعي</div>
+      <div class="hero-names">
+        <h1 id="heroNameEn" dir="ltr" lang="en">—</h1>
+        <p id="heroName" class="hero-name-ar">—</p>
       </div>
-      <div class="hero-media">
-        <div class="hero-frame" id="videoBox"></div>
+      <h2 id="heroRole">—</h2>
+      <p id="heroSummary" class="muted"></p>
+      <div class="hero-btns">
+        <a class="btn primary" id="cvBtn" target="_blank" rel="noopener" hidden>تحميل السيرة الذاتية</a>
+        <a class="btn primary" href="#contact">تواصل معي</a>
+        <a class="btn" href="#certificates">الشهادات المعتمدة</a>
       </div>
     </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <section><div class="grid stats" id="list-stats"></div></section>
+
+  <section id="about">
+    <h3 class="sec-title">نبذة عني</h3>
+    <div class="bento">
+      <div class="card info"><span class="ico">🎂</span><small>العمر</small><strong id="vAge">—</strong></div>
+      <div class="card info"><span class="ico">📍</span><small>العنوان</small><strong id="vLocation">—</strong></div>
+      <div class="card info"><span class="ico">💻</span><small>المجال</small><strong id="vRole">—</strong></div>
+      <div class="card bio"><small>نبذة تفصيلية</small><p id="vBio">—</p></div>
+    </div>
+    <div class="grid cols2 mt" id="list-about"></div>
   </section>
 
-  <!-- STATS LEDGER -->
-  <section class="stats-band" aria-label="ملخص الأرقام">
-    <div class="container">
-      <div class="stats-ledger" id="list-stats"></div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="band">
-    <div class="container">
-      <div class="sec-head">
-        <h3 class="sec-title">نبذة عني</h3>
-      </div>
-      <div class="about-layout">
-        <div class="about-lead">
-          <p id="vBio" class="bio-text">—</p>
-        </div>
-        <div class="about-items" id="list-about"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="band tinted">
-    <div class="container">
-      <div class="sec-head">
-        <h3 class="sec-title">المهارات التقنية والشخصية</h3>
-      </div>
-      <div class="skills-grid" id="list-skills"></div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE & EDUCATION SIDE-BY-SIDE -->
-  <section id="resume" class="band">
-    <div class="container resume-grid">
-      <div id="experience">
-        <h3 class="sec-title sub">الخبرة العملية</h3>
-        <div class="ledger" id="list-experience"></div>
-      </div>
-      <div id="education">
-        <h3 class="sec-title sub">التعليم والكورسات</h3>
-        <div class="ledger" id="list-education"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CERTIFICATES -->
-  <section id="certificates" class="band tinted">
-    <div class="container">
-      <div class="sec-head">
-        <h3 class="sec-title">الشهادات المعتمدة</h3>
-        <p class="sec-note">اضغط على أي شهادة لعرضها بالحجم الكامل.</p>
-      </div>
-      <div class="certs-grid" id="list-certificates"></div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="band">
-    <div class="container">
-      <div class="sec-head">
-        <h3 class="sec-title">أعمالي ومشاريعي</h3>
-        <p class="sec-note">أنظمة ومواقع ويب منفّذة لأنشطة تجارية وخدمية مختلفة.</p>
-      </div>
-      <div id="projectsBanner" class="proj-banner" hidden></div>
-      <div class="projects-grid" id="list-projects"></div>
-    </div>
-  </section>
-
-  <!-- CODE GALLERY -->
-  <section id="gallery" class="band tinted">
-    <div class="container">
-      <div class="sec-head">
-        <h3 class="sec-title">معرض الأكواد والبرمجة</h3>
-      </div>
-      <div class="code-grid" id="list-photos"></div>
-    </div>
-  </section>
-
-  <!-- CONTACT CLOSING BAND (deep royal cobalt blue, NOT black) -->
-  <section id="contact" class="contact-band">
-    <div class="container">
-      <div class="contact-head">
-        <h3 class="sec-title light">تواصل معي</h3>
-        <p class="contact-note">متاح للمشاريع البرمجية وتطوير المواقع وحلول الذكاء الاصطناعي.</p>
-      </div>
-      <div class="contact-layout">
-        <div class="contact-col">
-          <h4 class="col-label" id="phones">أرقام التواصل</h4>
-          <div class="phones-list" id="list-phones"></div>
-        </div>
-        <div class="contact-col">
-          <h4 class="col-label">المراسلة السريعة</h4>
-          <div class="contacts-list" id="list-contacts"></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="skills"><h3 class="sec-title">المهارات</h3><div class="grid cols2" id="list-skills"></div></section>
+  <section id="experience"><h3 class="sec-title">الخبرات العملية</h3><div class="timeline" id="list-experience"></div></section>
+  <section id="education"><h3 class="sec-title">التعليم والكورسات</h3><div class="timeline" id="list-education"></div></section>
+  <section id="certificates"><h3 class="sec-title">الشهادات المعتمدة</h3><div class="certs-grid" id="list-certificates"></div></section>
+  <section id="projects"><h3 class="sec-title">أعمالي ومشاريعي</h3><div id="projectsBanner" class="proj-banner card" hidden></div><div class="grid cols3" id="list-projects"></div></section>
+  <section id="gallery"><h3 class="sec-title">معرض الأكواد والبرمجة</h3><div class="photos" id="list-photos"></div></section>
+  <section id="phones"><h3 class="sec-title">أرقام التواصل</h3><div class="grid cols2" id="list-phones"></div></section>
+  <section id="contact"><h3 class="sec-title">تواصل معي</h3><div class="grid cols2" id="list-contacts"></div></section>
 </main>
 
-<a id="waFloat" class="wa-float" target="_blank" rel="noopener" hidden aria-label="محادثة عبر واتساب">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.31-1.96 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+<a id="waFloat" class="wa-float" target="_blank" rel="noopener" hidden title="تواصل على واتساب">
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.79 14.08c-.24.68-1.42 1.31-1.96 1.39-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
   <span>واتساب</span>
 </a>
 
 <footer class="footer">
   <div class="container foot-in">
-    <span id="footContact"></span>
-    <span>© <span id="year"></span> <span id="footName"></span></span>
+    <span id="footContact" class="muted"></span>
+    <span class="muted">© <span id="year"></span> <span id="footName"></span></span>
   </div>
 </footer>
 
-<div class="modal lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
-  <button type="button" class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
-  <img alt="">
-</div>
+<div class="modal lightbox" id="lightbox" hidden><img alt=""></div>
 
 <script type="module" src="app.js"></script>
 <script type="module" src="edit.js"></script>
