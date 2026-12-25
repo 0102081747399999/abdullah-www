@@ -9,16 +9,17 @@ export const content = {
     role: "اكتب مسماك الوظيفي هنا",
     summary: "جملة قصيرة تعرّف بيك وبتشتغل إيه.",
     avatar: "",                    // صورتك الشخصية، مثال: "images/me.jpg"
-    video: "videos/intro.mp4",                     // رابط YouTube أو mp4 أو "videos/intro.mp4"
+    heroImage: "images/hero-photo.jpg", // الصورة الرئيسية بدل الفيديو
+    video: "",                     // تم إيقاف الفيديو والموسيقى
     cv: "",                        // رابط ملف الـ CV (PDF) مثال: "files/cv.pdf"
     age: "20 سنة",
-    location: "القاهرة، مصر",
+    location: "مصر - كفر الشيخ - الرياض - السيد خليل",
     bio: "اكتب هنا نبذة تفصيلية عنك: مين إنت، بدأت إزاي، إيه اللي بتحبه في شغلك، وإيه أهدافك.\nتقدر تكتب أكتر من سطر وأكتر من فقرة.",
     footer: "متاح للعمل والتعاون"
   },
 
   stats: [
-    { value: "+5",  label: "سنوات خبرة" },
+    { value: "1",   label: "سنة خبرة" },
     { value: "+50", label: "مشروع منفّذ" },
     { value: "+30", label: "عميل سعيد" },
     { value: "3",   label: "شهادات معتمدة" }
@@ -32,24 +33,22 @@ export const content = {
   ],
 
   skills: [
-    { name: "المهارة الأولى",  level: 90 },
-    { name: "المهارة الثانية", level: 85 },
-    { name: "المهارة الثالثة", level: 80 },
-    { name: "المهارة الرابعة", level: 75 },
-    { name: "التواصل",         level: 90 },
-    { name: "العمل الجماعي",   level: 95 }
+    { name: "المهارة الأولى",  level: 99 },
+    { name: "المهارة الثانية", level: 99 },
+    { name: "المهارة الثالثة", level: 99 },
+    { name: "المهارة الرابعة", level: 99 },
+    { name: "التواصل",         level: 99 },
+    { name: "العمل الجماعي",   level: 99 }
   ],
 
   experience: [
-    { title: "المسمى الوظيفي", company: "اسم الشركة", period: "2022 - الآن",
-      text: "اكتب مهامك وإنجازاتك هنا." },
-    { title: "المسمى الوظيفي السابق", company: "شركة سابقة", period: "2019 - 2022",
+    { title: "المسمى الوظيفي", company: "اسم الشركة / عمل حر", period: "2025 - الآن (سنة خبرة)",
       text: "اكتب مهامك وإنجازاتك هنا." }
   ],
 
   education: [
-    { title: "المؤهل الدراسي", company: "اسم الجامعة / المعهد", period: "—",
-      text: "التخصص والتقدير." },
+    { title: "طالب بالفرقة الثالثة", company: "معهد الشريف", period: "الفرقة الثالثة - حالياً",
+      text: "أدرس حالياً في السنة الثالثة بمعهد الشريف." },
     { title: "ICDL — الرخصة الدولية لقيادة الحاسب الآلي", company: "Courses Zone", period: "12/7/2025",
       text: "شهادة إتمام كورس ICDL مع تنفيذ المشروع النهائي تحت إشراف المدرب Ahmed Okasha." },
     { title: "AI Software Development", company: "Courses Zone Academy", period: "شهادة إنجاز",
@@ -59,14 +58,17 @@ export const content = {
   ],
 
   certificates: [
-    { title: "ICDL", issuer: "Courses Zone", trainer: "Ahmed Okasha", date: "12/7/2025",
-      text: "شهادة إتمام كورس ICDL وتنفيذ المشروع النهائي بنجاح.",
+    { title: "ICDL — الرخصة الدولية لقيادة الحاسب الآلي", issuer: "Courses Zone", trainer: "Ahmed Okasha", date: "12/7/2025",
+      badge: "شهادة إتمام معتمدة", orientation: "landscape",
+      text: "شهادة إتمام كورس ICDL مع تنفيذ المشروع النهائي ومراجعته بنجاح تحت إشراف المدرب Ahmed Okasha.",
       image: "images/cert-icdl.jpg" },
-    { title: "AI Software Development", issuer: "Courses Zone Academy", trainer: "Mohammed Elbatat", date: "Best Reward",
-      text: "شهادة إنجاز في تطوير البرمجيات بالذكاء الاصطناعي وتنفيذ المشروع النهائي.",
+    { title: "AI Software Development", issuer: "Courses Zone Academy", trainer: "Mohammed Elbatat", date: "تطوير برمجيات بالذكاء الاصطناعي",
+      badge: "★ Best Reward", orientation: "portrait",
+      text: "شهادة إنجاز وتفوق في تطوير البرمجيات بالذكاء الاصطناعي مع تسليم المشروع النهائي بنجاح.",
       image: "images/cert-ai-software.jpg" },
-    { title: "Front End", issuer: "Courses Zone Academy", trainer: "Mohammed Elbatat", date: "Best Reward",
-      text: "شهادة إنجاز في تطوير واجهات الويب الأمامية (Front End) وتنفيذ المشروع النهائي.",
+    { title: "Front End Development", issuer: "Courses Zone Academy", trainer: "Mohammed Elbatat", date: "تطوير واجهات الويب الأمامية",
+      badge: "★ Best Reward", orientation: "portrait",
+      text: "شهادة إنجاز وتفوق في تطوير واجهات الويب الأمامية (Front End) مع تسليم المشروع النهائي بنجاح.",
       image: "images/cert-frontend.jpg" }
   ],
 
@@ -93,9 +95,14 @@ export const content = {
     { title: "صورة 4", date: "2023", text: "قصة الصورة وتفاصيلها.", image: "https://picsum.photos/seed/g4/1200/800" }
   ],
 
+  phoneNumbers: [
+    { label: "الرقم الأساسي (واتساب + اتصال)", number: "01020817473", tel: "+201020817473", whatsapp: "https://wa.me/201020817473" },
+    { label: "الرقم الثاني (اتصال)", number: "01064362871", tel: "+201064362871", whatsapp: "" }
+  ],
+
   contacts: [
+    { label: "واتساب",    link: "https://wa.me/201020817473", text: "01020817473" },
     { label: "الإيميل",   link: "mailto:you@example.com" },
-    { label: "واتساب",    link: "https://wa.me/201000000000" },
     { label: "LinkedIn",  link: "https://linkedin.com" }
   ]
 };

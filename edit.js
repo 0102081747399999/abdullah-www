@@ -17,6 +17,8 @@ const PH = "data:image/svg+xml;utf8," + encodeURIComponent(
 const targets = [];
 const av = document.querySelector("#heroAvatar");
 if (av) targets.push({ key: "avatar", img: av, zoom: null });
+const hi = document.querySelector("#videoBox .hero-img");
+if (hi) targets.push({ key: "heroImage", img: hi, zoom: hi });
 document.querySelectorAll("#list-certificates .cthumb").forEach((z, i) => targets.push({ key: "cert" + i, img: z.querySelector("img"), zoom: z }));
 document.querySelectorAll("#list-projects .pthumb").forEach((z, i) => targets.push({ key: "project" + i, img: z.querySelector("img"), zoom: z }));
 document.querySelectorAll("#list-photos .pimg").forEach((z, i) => targets.push({ key: "photo" + i, img: z.querySelector("img"), zoom: z }));
@@ -56,7 +58,7 @@ if (editing) {
     } catch { alert("تعذّر قراءة الصورة."); }
   };
   targets.forEach(t => {
-    let host = t.zoom;
+    let host = t.zoom && t.zoom !== t.img ? t.zoom : (t.zoom === t.img ? t.img.parentElement : null);
     if (!host) { // الصورة الشخصية: لفّها
       host = document.createElement("span"); host.className = "ed-wrap";
       t.img.replaceWith(host); host.append(t.img);
