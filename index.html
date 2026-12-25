@@ -26,20 +26,25 @@
   </div>
 </header>
 
-<main class="container">
-  <section id="hero" class="hero">
-    <div class="video-card card"><div class="video-box" id="videoBox"></div></div>
+<section id="hero" class="hero-full">
+  <div class="hero-banner" id="videoBox"></div>
+  <div class="container hero-info-wrap">
     <div class="hero-info card">
       <img id="heroAvatar" class="avatar" alt="" hidden>
+      <div class="hero-field-tag">💻 البرمجة وتطوير الويب والذكاء الاصطناعي</div>
       <h1 id="heroName">—</h1>
       <h2 id="heroRole">—</h2>
       <p id="heroSummary" class="muted"></p>
       <div class="hero-btns">
         <a class="btn primary" id="cvBtn" target="_blank" rel="noopener" hidden>تحميل السيرة الذاتية</a>
-        <a class="btn" href="#contact">تواصل معي</a>
+        <a class="btn primary" href="#contact">تواصل معي</a>
+        <a class="btn" href="#certificates">الشهادات المعتمدة</a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<main class="container">
 
   <section><div class="grid stats" id="list-stats"></div></section>
 
@@ -48,7 +53,7 @@
     <div class="bento">
       <div class="card info"><span class="ico">🎂</span><small>العمر</small><strong id="vAge">—</strong></div>
       <div class="card info"><span class="ico">📍</span><small>العنوان</small><strong id="vLocation">—</strong></div>
-      <div class="card info"><span class="ico">💼</span><small>الوظيفة</small><strong id="vRole">—</strong></div>
+      <div class="card info"><span class="ico">💻</span><small>المجال</small><strong id="vRole">—</strong></div>
       <div class="card bio"><small>نبذة تفصيلية</small><p id="vBio">—</p></div>
     </div>
     <div class="grid cols2 mt" id="list-about"></div>
