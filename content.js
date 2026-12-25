@@ -5,13 +5,13 @@
 // =====================================================
 export const content = {
   profile: {
-    name: "عبدالله",
+    name: "عبدالله محمد السيد",
     role: "اكتب مسماك الوظيفي هنا",
     summary: "جملة قصيرة تعرّف بيك وبتشتغل إيه.",
     avatar: "",                    // صورتك الشخصية، مثال: "images/me.jpg"
     video: "videos/intro.mp4",                     // رابط YouTube أو mp4 أو "videos/intro.mp4"
     cv: "",                        // رابط ملف الـ CV (PDF) مثال: "files/cv.pdf"
-    age: "25 سنة",
+    age: "20 سنة",
     location: "القاهرة، مصر",
     bio: "اكتب هنا نبذة تفصيلية عنك: مين إنت، بدأت إزاي، إيه اللي بتحبه في شغلك، وإيه أهدافك.\nتقدر تكتب أكتر من سطر وأكتر من فقرة.",
     footer: "متاح للعمل والتعاون"
@@ -21,7 +21,7 @@ export const content = {
     { value: "+5",  label: "سنوات خبرة" },
     { value: "+50", label: "مشروع منفّذ" },
     { value: "+30", label: "عميل سعيد" },
-    { value: "+10", label: "شهادات وكورسات" }
+    { value: "3",   label: "شهادات معتمدة" }
   ],
 
   about: [
@@ -48,10 +48,26 @@ export const content = {
   ],
 
   education: [
-    { title: "المؤهل الدراسي", company: "اسم الجامعة / المعهد", period: "2015 - 2019",
+    { title: "المؤهل الدراسي", company: "اسم الجامعة / المعهد", period: "—",
       text: "التخصص والتقدير." },
-    { title: "كورس / شهادة", company: "الجهة المانحة", period: "2021",
-      text: "وصف مختصر عن الكورس." }
+    { title: "ICDL — الرخصة الدولية لقيادة الحاسب الآلي", company: "Courses Zone", period: "12/7/2025",
+      text: "شهادة إتمام كورس ICDL مع تنفيذ المشروع النهائي تحت إشراف المدرب Ahmed Okasha." },
+    { title: "AI Software Development", company: "Courses Zone Academy", period: "شهادة إنجاز",
+      text: "شهادة إنجاز (Best Reward) في تطوير البرمجيات بالذكاء الاصطناعي مع تنفيذ المشروع النهائي تحت إشراف المدرب Mohammed Elbatat." },
+    { title: "Front End Development", company: "Courses Zone Academy", period: "شهادة إنجاز",
+      text: "شهادة إنجاز (Best Reward) في تطوير واجهات الويب الأمامية (Front End) مع تنفيذ المشروع النهائي تحت إشراف المدرب Mohammed Elbatat." }
+  ],
+
+  certificates: [
+    { title: "ICDL", issuer: "Courses Zone", trainer: "Ahmed Okasha", date: "12/7/2025",
+      text: "شهادة إتمام كورس ICDL وتنفيذ المشروع النهائي بنجاح.",
+      image: "images/cert-icdl.jpg" },
+    { title: "AI Software Development", issuer: "Courses Zone Academy", trainer: "Mohammed Elbatat", date: "Best Reward",
+      text: "شهادة إنجاز في تطوير البرمجيات بالذكاء الاصطناعي وتنفيذ المشروع النهائي.",
+      image: "images/cert-ai-software.jpg" },
+    { title: "Front End", issuer: "Courses Zone Academy", trainer: "Mohammed Elbatat", date: "Best Reward",
+      text: "شهادة إنجاز في تطوير واجهات الويب الأمامية (Front End) وتنفيذ المشروع النهائي.",
+      image: "images/cert-frontend.jpg" }
   ],
 
   projects: [

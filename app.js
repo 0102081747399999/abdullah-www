@@ -33,6 +33,10 @@ list("skills", C.skills, "skill", d => { const v = Math.min(100, Math.max(0, +d.
 const tl = d => `<span class="tag">${esc(d.period)}</span><h4>${esc(d.title)}</h4><div class="muted">${esc(d.company)}</div><p>${esc(d.text)}</p>`;
 list("experience", C.experience, "tl", tl);
 list("education", C.education, "tl", tl);
+list("certificates", C.certificates, "cert", d => `${d.image ? `<div class="cthumb" data-zoom="${esc(d.image)}" title="اضغط للتكبير"><img loading="lazy" src="${esc(d.image)}" alt="${esc(d.title)}"></div>` : ""}
+  <div class="cbody">${d.date ? `<span class="tag">${esc(d.date)}</span>` : ""}<h4>${esc(d.title)}</h4>
+  <div class="cmeta muted">${esc(d.issuer)}${d.trainer ? ` · المدرب: ${esc(d.trainer)}` : ""}</div>
+  ${d.text ? `<p>${esc(d.text)}</p>` : ""}</div>`);
 list("projects", C.projects, "proj", d => `${d.image ? `<div class="pthumb" data-zoom="${esc(d.image)}"><img loading="lazy" src="${esc(d.image)}" alt=""></div>` : ""}
   <div class="pbody"><h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>${d.link ? `<a class="btn sm" href="${esc(url(d.link))}" target="_blank" rel="noopener">فتح الرابط ↗</a>` : ""}</div>`);
 list("worklinks", C.workLinks, "lnk", d => `<a href="${esc(url(d.link))}" target="_blank" rel="noopener"><span class="ico">🔗</span><span><strong>${esc(d.label)}</strong><small class="muted">${esc(d.text)}</small></span></a>`);
