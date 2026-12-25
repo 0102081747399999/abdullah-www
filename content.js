@@ -118,7 +118,6 @@ export const content = {
 
   contacts: [
     { label: "واتساب",    link: "https://wa.me/201020817473", text: "01020817473" },
-    { label: "الإيميل",   link: "mailto:abdualahmohamed2006@gmail.com" },
-    { label: "LinkedIn",  link: "https://linkedin.com" }
+    { label: "الإيميل",   link: "mailto:abdualahmohamed2006@gmail.com" }
   ]
 };
