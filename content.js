@@ -73,13 +73,33 @@ export const content = {
       image: "images/cert-frontend.jpg?v=2" }
   ],
 
+  projectsBanner: "images/projects-banner.jpg",
+
   projects: [
-    { title: "مشروع 1", text: "وصف المشروع ودورك فيه.", link: "https://example.com",
-      image: "https://picsum.photos/seed/p1/800/500" },
-    { title: "مشروع 2", text: "وصف المشروع ودورك فيه.", link: "https://example.com",
-      image: "https://picsum.photos/seed/p2/800/500" },
-    { title: "مشروع 3", text: "وصف المشروع ودورك فيه.", link: "",
-      image: "https://picsum.photos/seed/p3/800/500" }
+    { title: "حلمي — نظام كاشير متكامل",
+      text: "نظام كاشير متكامل لإدارة المبيعات والمخزون، ومتابعة الأرباح والفواتير، مع تقارير يومية وشهرية وواجهة استخدام سهلة.",
+      link: "",
+      image: "images/project-helmy.jpg" },
+    { title: "The Charcoal Grille — موقع مطعم مشويات",
+      text: "تصميم موقع إلكتروني لمطعم مشويات، يعرض قائمة الطعام والأسعار والصور، مع تجربة طلب سهلة ومتوافقة مع الهواتف.",
+      link: "",
+      image: "images/project-restaurant.jpg" },
+    { title: "نظام إدارة محلات الهواتف والإكسسوارات",
+      text: "نظام متخصص لإدارة محلات الهواتف والإكسسوارات، مع متابعة الأجهزة والأرقام التسلسلية وحالة البطارية والمبيعات والمخزون.",
+      link: "",
+      image: "images/project-phones.jpg" },
+    { title: "Grace Rose — متجر ورود وهدايا إلكتروني",
+      text: "متجر إلكتروني لبيع الورود والهدايا، يعرض المنتجات بطريقة جذابة، مع تصنيفات وأسعار وواجهة سهلة للشراء.",
+      link: "",
+      image: "images/project-flowers.jpg" },
+    { title: "MediCare Pharmacy — نظام إدارة صيدلية",
+      text: "نظام صيدلية لإدارة الأدوية والمخزون والمبيعات والفواتير، مع متابعة تواريخ الصلاحية وتقارير حركة البيع.",
+      link: "",
+      image: "images/project-pharmacy.jpg" },
+    { title: "مدرستي (Madrasati) — منصة إدارة المدارس",
+      text: "منصة تعليمية متكاملة لتنظيم العمل داخل المدارس، تشمل إدارة الطلاب والمعلمين والحضور والغياب والدرجات والجداول الدراسية.",
+      link: "",
+      image: "images/project-school.jpg" }
   ],
 
   workLinks: [
@@ -90,10 +110,12 @@ export const content = {
   ],
 
   gallery: [
-    { title: "صورة 1", date: "2024", text: "قصة الصورة وتفاصيلها.", image: "https://picsum.photos/seed/g1/1200/800" },
-    { title: "صورة 2", date: "2024", text: "قصة الصورة وتفاصيلها.", image: "https://picsum.photos/seed/g2/1200/800" },
-    { title: "صورة 3", date: "2023", text: "قصة الصورة وتفاصيلها.", image: "https://picsum.photos/seed/g3/1200/800" },
-    { title: "صورة 4", date: "2023", text: "قصة الصورة وتفاصيلها.", image: "https://picsum.photos/seed/g4/1200/800" }
+    { title: "البرمجة وحلول الذكاء الاصطناعي", date: "Web & AI",
+      text: "تطوير المواقع الإلكترونية باستخدام HTML وCSS وJavaScript مع دمج حلول الذكاء الاصطناعي.",
+      image: "images/gallery-1.jpg" },
+    { title: "تطوير واجهات الويب (Web Developer)", date: "Front End",
+      text: "بناء مواقع وتطبيقات ويب حديثة سريعة وآمنة باستخدام HTML5 وCSS3 وJavaScript وReact وأدوات التطوير الحديثة.",
+      image: "images/gallery-2.jpg" }
   ],
 
   phoneNumbers: [
@@ -103,7 +125,7 @@ export const content = {
 
   contacts: [
     { label: "واتساب",    link: "https://wa.me/201020817473", text: "01020817473" },
-    { label: "الإيميل",   link: "mailto:you@example.com" },
+    { label: "الإيميل",   link: "mailto:abdualahmohamed2006@gmail.com" },
     { label: "LinkedIn",  link: "https://linkedin.com" }
   ]
 };

@@ -57,11 +57,17 @@ list("certificates", C.certificates, "cert", d => {
     <button type="button" class="btn sm copen" data-zoom="${esc(d.image)}">عرض الشهادة بالحجم الكامل ↗</button>
   </div>`;
 });
+const pb = $("#projectsBanner");
+if (pb && C.projectsBanner) {
+  pb.innerHTML = `<div class="pban-wrap" data-zoom="${esc(C.projectsBanner)}" title="اضغط للتكبير"><img loading="lazy" src="${esc(C.projectsBanner)}" alt="ملخص مشاريعي"><span class="czoom-hint">🔍 اضغط للتكبير</span></div>`;
+  pb.hidden = false;
+}
 list("projects", C.projects, "proj", d => `${d.image ? `<div class="pthumb" data-zoom="${esc(d.image)}"><img loading="lazy" src="${esc(d.image)}" alt=""></div>` : ""}
   <div class="pbody"><h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>${d.link ? `<a class="btn sm" href="${esc(url(d.link))}" target="_blank" rel="noopener">فتح الرابط ↗</a>` : ""}</div>`);
 list("worklinks", C.workLinks, "lnk", d => `<a href="${esc(url(d.link))}" target="_blank" rel="noopener"><span class="ico">🔗</span><span><strong>${esc(d.label)}</strong><small class="muted">${esc(d.text)}</small></span></a>`);
-list("photos", C.gallery, "photo", d => `<div class="pimg" data-zoom="${esc(d.image)}"><img loading="lazy" src="${esc(d.image)}" alt="${esc(d.title)}"></div>
-  <div class="pinfo">${d.date ? `<span class="tag">${esc(d.date)}</span>` : ""}<h4>${esc(d.title)}</h4><p>${esc(d.text)}</p></div>`);
+list("photos", C.gallery, "photo", d => `<div class="pimg" data-zoom="${esc(d.image)}" title="اضغط للتكبير"><div class="pframe"><img loading="lazy" src="${esc(d.image)}" alt="${esc(d.title)}"></div><span class="czoom-hint">🔍 اضغط للتكبير</span></div>
+  <div class="pinfo">${d.date ? `<span class="tag">${esc(d.date)}</span>` : ""}<h4>${esc(d.title)}</h4><p>${esc(d.text)}</p>
+  <button type="button" class="btn sm copen" data-zoom="${esc(d.image)}">عرض الصورة بالحجم الكامل ↗</button></div>`);
 list("phones", C.phoneNumbers, "phone", d => `<div class="phone-top"><span class="ico">📞</span><div><small class="muted">${esc(d.label)}</small><strong class="phone-num" dir="ltr">${esc(d.number)}</strong></div></div>
   <div class="phone-btns">
     <a class="btn sm" href="${esc(url("tel:" + (d.tel || d.number)))}">اتصال الآن</a>
