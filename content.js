@@ -102,13 +102,6 @@ export const content = {
       image: "images/project-school.jpg" }
   ],
 
-  workLinks: [
-    { label: "Portfolio",  link: "https://example.com", text: "معرض أعمالي الكامل" },
-    { label: "Behance",    link: "https://behance.net", text: "تصاميمي ومشاريعي" },
-    { label: "GitHub",     link: "https://github.com",  text: "الأكواد والمشاريع المفتوحة" },
-    { label: "YouTube",    link: "https://youtube.com", text: "فيديوهات شغلي" }
-  ],
-
   gallery: [
     { title: "البرمجة وحلول الذكاء الاصطناعي", date: "Web & AI",
       text: "تطوير المواقع الإلكترونية باستخدام HTML وCSS وJavaScript مع دمج حلول الذكاء الاصطناعي.",
