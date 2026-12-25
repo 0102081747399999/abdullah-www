@@ -75,13 +75,13 @@ body.is-admin button.admin-only{display:inline-flex!important}
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
 .icon-btn.danger:hover{border-color:#ef4444;color:#ef4444}
 
-/* full-width hero banner */
+/* hero banner */
 .hero-full{width:100%;margin-bottom:28px;scroll-margin-top:66px}
-.hero-banner{width:100%;position:relative;overflow:hidden;background:#0c1425;box-shadow:0 16px 42px rgba(49,46,129,.20)}
+.hero-banner{width:min(920px,94%);margin:22px auto 0;position:relative;overflow:hidden;border-radius:20px;background:#0c1425;box-shadow:0 18px 46px rgba(49,46,129,.22);border:2px solid rgba(255,255,255,.78)}
 .hero-banner img.hero-img{width:100%;height:auto;display:block;cursor:zoom-in}
 .hero-banner video,.hero-banner iframe{width:100%;aspect-ratio:16/9;display:block;border:0}
 .hero-banner .ph{padding:80px 20px;text-align:center;color:#e2e8f0}
-.hero-info-wrap{margin-top:-42px;position:relative;z-index:2}
+.hero-info-wrap{margin-top:-28px;position:relative;z-index:2}
 @media(max-width:720px){.hero-info-wrap{margin-top:16px}}
 .hero-info{
   padding:32px 34px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
@@ -94,11 +94,16 @@ body.is-admin button.admin-only{display:inline-flex!important}
   background:linear-gradient(120deg,rgba(37,99,235,.12),rgba(236,72,153,.14),rgba(245,158,11,.14));
   color:#4338ca;border:1px solid rgba(124,58,237,.22);
 }
+.hero-names{display:flex;flex-direction:column;align-items:center;gap:4px}
 .hero-info h1{
-  font-size:2.3rem;line-height:1.28;font-weight:800;
+  font-family:'Inter','Cairo',system-ui,sans-serif;
+  font-size:2.25rem;line-height:1.2;font-weight:800;letter-spacing:-.4px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
 }
-@media(max-width:600px){.hero-info h1{font-size:1.75rem}.hero-info{padding:24px 18px}}
+.hero-name-ar{
+  font-size:1.55rem;line-height:1.35;font-weight:800;color:#1e293b;
+}
+@media(max-width:600px){.hero-info h1{font-size:1.55rem}.hero-name-ar{font-size:1.25rem}.hero-info{padding:24px 18px}}
 .hero-info h2{font-size:1.18rem;font-weight:700;color:#1e293b}
 .hero-info p{max-width:700px;font-size:1.02rem;color:#334155}
 .hero-btns{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;justify-content:center}

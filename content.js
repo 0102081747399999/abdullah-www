@@ -6,6 +6,7 @@
 export const content = {
   profile: {
     name: "عبدالله محمد السيد",
+    nameEn: "Abdullah Mohammed Al-Sayed",
     role: "مبرمج ومطوّر ويب (Front End & AI Software Development)",
     summary: "مجالي البرمجة وتطوير واجهات الويب الأمامية والبرمجيات بالذكاء الاصطناعي — أحوّل الأفكار إلى مشاريع رقمية مبتكرة.",
     avatar: "",                    // صورتك الشخصية، مثال: "images/me.jpg"

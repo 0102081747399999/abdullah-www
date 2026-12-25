@@ -10,8 +10,9 @@ const list = (id, items, cls, fn) => {
 };
 
 const p = C.profile;
-document.title = `${p.name} | CV`;
+document.title = p.nameEn ? `${p.nameEn} | ${p.name} | CV` : `${p.name} | CV`;
 $("#navName").textContent = $("#footName").textContent = $("#heroName").textContent = p.name;
+const enEl = $("#heroNameEn"); if (enEl) { enEl.textContent = p.nameEn || p.name; enEl.hidden = !p.nameEn; }
 $("#heroRole").textContent = $("#vRole").textContent = p.role;
 $("#heroSummary").textContent = p.summary;
 $("#vAge").textContent = p.age; $("#vLocation").textContent = p.location; $("#vBio").textContent = p.bio;
